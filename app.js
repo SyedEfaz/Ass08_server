@@ -8,19 +8,33 @@ import express from "express";
 
 const COOKIE_NAME = "studiospace_token";
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
+
+
 const BOOKING_STATUSES = new Set(["Pending", "Confirmed", "Completed", "Cancelled"]);
 
 function httpError(status, message) {
+
+
+
   const error = new Error(message);
   error.status = status;
+
+
+
   return error;
 }
 
 function validEmail(value) {
+
+
   return typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function validPassword(value) {
+
+
+  
   return typeof value === "string" &&
     value.length >= 6 &&
     /[A-Z]/.test(value) &&
